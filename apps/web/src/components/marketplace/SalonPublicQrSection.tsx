@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { buildSalonPublicUrl, resolveSalonPublicBaseUrl } from "@/lib/salon-qr-flyer";
+import { buildSalonPublicUrl } from "@/lib/salon-qr-flyer";
 
 type SalonPublicQrSectionProps = {
   salonName: string;
@@ -11,18 +11,19 @@ type SalonPublicQrSectionProps = {
   variant?: "default" | "sidebar";
 };
 
-/** Same booking URL as the owner dashboard “Store QR Flyer” preview. */
 export function SalonPublicQrSection({
   salonName,
   slug,
   variant = "default",
 }: SalonPublicQrSectionProps) {
-  const salonPublicUrl = useMemo(() => {
-    if (!slug?.trim()) return "";
-    return buildSalonPublicUrl(slug, resolveSalonPublicBaseUrl());
-  }, [slug]);
+  const [origin, setOrigin] = useState("");
 
-  if (!slug?.trim() || !salonPublicUrl) return null;
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
+
+  if (!slug?.trim() || !origin) return null;
+  const salonPublicUrl = buildSalonPublicUrl(slug, origin);
 
   if (variant === "sidebar") {
     return (
@@ -39,7 +40,7 @@ export function SalonPublicQrSection({
             value={salonPublicUrl}
             size={128}
             level="M"
-            marginSize={2}
+            marginSize={4}
             bgColor="#ffffff"
             fgColor="#000000"
             role="img"
@@ -65,7 +66,7 @@ export function SalonPublicQrSection({
                 value={salonPublicUrl}
                 size={160}
                 level="M"
-                marginSize={2}
+                marginSize={4}
                 bgColor="#ffffff"
                 fgColor="#000000"
                 role="img"
