@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { buildSalonPublicUrl } from "@/lib/salon-qr-flyer";
 
@@ -11,16 +11,17 @@ type SalonPublicQrSectionProps = {
   variant?: "default" | "sidebar";
 };
 
+// The origin is stable for the lifetime of the browser document.
+const subscribeToOrigin = () => () => {};
+const getBrowserOrigin = () => window.location.origin;
+const getServerOrigin = () => "";
+
 export function SalonPublicQrSection({
   salonName,
   slug,
   variant = "default",
 }: SalonPublicQrSectionProps) {
-  const [origin, setOrigin] = useState("");
-
-  useEffect(() => {
-    setOrigin(window.location.origin);
-  }, []);
+  const origin = useSyncExternalStore(subscribeToOrigin, getBrowserOrigin, getServerOrigin);
 
   if (!slug?.trim() || !origin) return null;
   const salonPublicUrl = buildSalonPublicUrl(slug, origin);
