@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { QRCodeSVG } from "qrcode.react";
+import { QRCodeCanvas } from "qrcode.react";
 import { buildSalonPublicUrl } from "@/lib/salon-qr-flyer";
 
 type SalonPublicQrSectionProps = {
@@ -37,7 +37,7 @@ export function SalonPublicQrSection({
           Open this salon on Trimma and book in one scan.
         </p>
         <div className="rounded-xl border-2 border-zinc-900 bg-white p-3 text-center">
-          <QRCodeSVG
+          <QRCodeCanvas
             value={salonPublicUrl}
             size={128}
             level="M"
@@ -63,7 +63,7 @@ export function SalonPublicQrSection({
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="shrink-0 mx-auto sm:mx-0">
             <div className="rounded-2xl border-2 border-zinc-900 bg-white p-4 shadow-sm text-center">
-              <QRCodeSVG
+              <QRCodeCanvas
                 value={salonPublicUrl}
                 size={160}
                 level="M"
